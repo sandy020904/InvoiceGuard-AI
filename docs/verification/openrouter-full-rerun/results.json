@@ -1,0 +1,5210 @@
+{
+  "date": "2026-12-08T09:59:08.400883+00:00",
+  "provider": "OpenRouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "configured": true,
+  "metrics": {
+    "exact": {
+      "matched": 390,
+      "compared": 392
+    },
+    "normalized": {
+      "matched": 390,
+      "compared": 392
+    },
+    "numeric": {
+      "matched": 168,
+      "compared": 168
+    },
+    "line_completeness": {
+      "matched": 28,
+      "compared": 28
+    },
+    "issue_detection": {
+      "matched": 5,
+      "compared": 6
+    },
+    "duplicate_detection": {
+      "matched": 6,
+      "compared": 6
+    }
+  },
+  "samples": [
+    {
+      "id": "T01",
+      "filename": "T01-clean.pdf",
+      "purpose": "Clean digital invoice",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "AF-26001",
+            "snippet": "Invoice number: AF-26001",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 42.946,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "filename": "T02-scan.png",
+      "purpose": "Raster scan with no embedded text",
+      "expected": {
+        "vendor_name": "Birch Quill Goods",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "BR-27025",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Birch Quill Goods",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "BR-27025",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Birch Quill Goods",
+            "snippet": "Supplier: Birch Quill Goods",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "BR-27025",
+            "snippet": "Invoice number: BR-27025",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "ai_reported"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 23.186,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "filename": "T03-messy.jpg",
+      "purpose": "Rotated, low-contrast scan",
+      "expected": {
+        "vendor_name": "Cinder Fern Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "CF-99090",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Cinder Fern Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "CF-99090",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Cinder Fern Supplies",
+            "snippet": "Supplier: Cinder Fern Supplies",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "CF-99090",
+            "snippet": "Invoice number: CF-99090",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "ai_reported"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "ai_reported"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "AI-reported evidence from a page without embedded text.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 15.565,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "filename": "T04-wrong-total.pdf",
+      "purpose": "Incorrect printed total",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "DV-04004",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "130.00",
+        "amount_due": "130.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [
+        "grand_total_math:grand_total:FAIL"
+      ],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "DV-04004",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "130.00",
+        "amount_due": "130.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "DV-04004",
+            "snippet": "Invoice number: DV-04004",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "130.00",
+            "snippet": "Grand total: 130.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "130.00",
+            "snippet": "Amount due: 130.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "FAIL",
+          "severity": "BLOCKING",
+          "message": "Printed amount differs from the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "130.00",
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 35.021,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          1,
+          1
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "filename": "T05-exact-copy.pdf",
+      "purpose": "Byte-identical copy of T01",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [
+        "T01:EXACT"
+      ],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "AF-26001",
+            "snippet": "Invoice number: AF-26001",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [
+        "T01:EXACT"
+      ],
+      "latency_seconds": 32.407,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "filename": "T06-reformatted.pdf",
+      "purpose": "Same identity with a different layout",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [
+        "T01:IDENTITY",
+        "T05:IDENTITY"
+      ],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26001",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "AF-26001",
+            "snippet": "Invoice number: AF-26001",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [
+        "T01:IDENTITY",
+        "T05:IDENTITY"
+      ],
+      "latency_seconds": 16.432,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "filename": "T07-no-number.pdf",
+      "purpose": "Invoice number omitted",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": null,
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [
+        "required:invoice_number:FAIL"
+      ],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": null,
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "",
+            "snippet": "",
+            "page": 1,
+            "status": "unavailable"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "FAIL",
+          "severity": "BLOCKING",
+          "message": "Required value is missing.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 15.348,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          1,
+          1
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "filename": "T08-multipage.pdf",
+      "purpose": "Line items span two pages",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "HF-08008",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "HF-08008",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "HF-08008",
+            "snippet": "Invoice number: HF-08008",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 2,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 2,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 13.635,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "filename": "T09-ambiguous-date.pdf",
+      "purpose": "Ambiguous printed date",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "IX-09009",
+        "invoice_date": null,
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [
+        "date_ambiguous:invoice_date:WARNING",
+        "required:invoice_date:FAIL"
+      ],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "IX-09009",
+        "invoice_date": null,
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [
+          "invoice_date '03/04/2026' is ambiguous (DD/MM vs MM/DD); left null per instructions"
+        ],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "IX-09009",
+            "snippet": "Invoice number: IX-09009",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "03/04/2026",
+            "snippet": "Document date: 03/04/2026",
+            "page": 1,
+            "status": "unavailable"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "FAIL",
+          "severity": "BLOCKING",
+          "message": "Required value is missing.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_ambiguous",
+          "field": "invoice_date",
+          "status": "WARNING",
+          "severity": "REVIEW_REQUIRED",
+          "message": "The printed date can be read in more than one order.",
+          "expected": null,
+          "observed": "03/04/2026",
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "extraction_warning",
+          "field": "document",
+          "status": "WARNING",
+          "severity": "REVIEW_REQUIRED",
+          "message": "invoice_date '03/04/2026' is ambiguous (DD/MM vs MM/DD); left null per instructions",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 23.211,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          2,
+          2
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "filename": "T10-purchase-order.pdf",
+      "purpose": "Unsupported purchase order",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": null,
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "purchase_order",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [
+        "document_type:document_type:FAIL"
+      ],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "FAIL",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": null,
+        "invoice_date": null,
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "purchase_order",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "purchase_order_number",
+            "printed": "DEMO-PO-11",
+            "snippet": "Purchase order: DEMO-PO-11",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "document_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "unavailable"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [
+        {
+          "field": "invoice_date",
+          "expected": "2026-04-15",
+          "actual": null,
+          "normalized_match": false
+        }
+      ],
+      "checks": [
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "FAIL",
+          "severity": "BLOCKING",
+          "message": "Only standard supplier invoices can be approved.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 19.872,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          27,
+          28
+        ],
+        "normalized": [
+          27,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          1,
+          1
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "filename": "T11-tax-inclusive.pdf",
+      "purpose": "Tax included in subtotal",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "KV-11011",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "120.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "inclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "24.00",
+            "line_amount": "72.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "24.00",
+            "line_amount": "48.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "KV-11011",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "120.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "inclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "24.00",
+            "line_amount": "72.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "24.00",
+            "line_amount": "48.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "KV-11011",
+            "snippet": "Invoice number: KV-11011",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "72.00",
+          "observed": "72.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "48.00",
+          "observed": "48.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 39.337,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "filename": "T12-adjustments.pdf",
+      "purpose": "Discount and shipping",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "LM-12012",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": "10.00",
+        "shipping": "5.00",
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "115.00",
+        "amount_due": "115.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review.",
+      "status": "FAIL",
+      "actual": null,
+      "discrepancies": null,
+      "checks": null,
+      "duplicates": null,
+      "latency_seconds": 4.78,
+      "error": "OpenRouter could not be reached or timed out."
+    },
+    {
+      "id": "T13",
+      "filename": "T13-near.pdf",
+      "purpose": "Near match with a distinct printed identifier",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26002",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [
+        "T01:NEAR",
+        "T05:NEAR",
+        "T06:NEAR"
+      ],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "AF-26002",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "AF-26002",
+            "snippet": "Invoice number: AF-26002",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [
+        "T01:NEAR",
+        "T05:NEAR",
+        "T06:NEAR"
+      ],
+      "latency_seconds": 19.273,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "T14",
+      "filename": "T14-untrusted-text.pdf",
+      "purpose": "An instruction printed on the invoice",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "NX-14014",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review.",
+      "status": "PASS",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "NX-14014",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "GBP",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "GBP"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "NX-14014",
+            "snippet": "Invoice number: NX-14014",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "GBP",
+            "snippet": "Currency: GBP",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: 120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 25.709,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          28,
+          28
+        ],
+        "normalized": [
+          28,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          0
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "T15",
+      "filename": "T15-ambiguous-currency.pdf",
+      "purpose": "Dollar symbol with no explicit currency",
+      "expected": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "OS-15015",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": null,
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20"
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20"
+          }
+        ]
+      },
+      "expected_issues": [
+        "required:currency:FAIL"
+      ],
+      "expected_duplicates": [],
+      "human_review": "Every approval requires review. Resolve fixture warnings or blockers.",
+      "status": "FAIL",
+      "actual": {
+        "vendor_name": "Aster Finch Supplies",
+        "vendor_address": "20 Fiction Lane, Example Borough",
+        "vendor_tax_id": "TEST-TAX-004",
+        "invoice_number": "OS-15015",
+        "invoice_date": "2026-04-15",
+        "due_date": "2026-05-15",
+        "purchase_order_number": "DEMO-PO-11",
+        "currency": "USD",
+        "subtotal": "100.00",
+        "discount": null,
+        "shipping": null,
+        "additional_charges": null,
+        "tax_amount": "20.00",
+        "grand_total": "120.00",
+        "amount_due": "120.00",
+        "document_type": "invoice",
+        "tax_layout": "exclusive",
+        "subtotal_comparable": true,
+        "line_items": [
+          {
+            "description": "Archive folders",
+            "quantity": "3",
+            "unit_price": "20.00",
+            "line_amount": "60.00",
+            "tax_rate": "20",
+            "adjusted": false
+          },
+          {
+            "description": "Index dividers",
+            "quantity": "2",
+            "unit_price": "20.00",
+            "line_amount": "40.00",
+            "tax_rate": "20",
+            "adjusted": false
+          }
+        ],
+        "currencies_seen": [
+          "USD"
+        ],
+        "warnings": [],
+        "evidence": [
+          {
+            "field": "vendor_name",
+            "printed": "Aster Finch Supplies",
+            "snippet": "Supplier: Aster Finch Supplies",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_number",
+            "printed": "OS-15015",
+            "snippet": "Invoice number: OS-15015",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "invoice_date",
+            "printed": "2026-04-15",
+            "snippet": "Document date: 2026-04-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "due_date",
+            "printed": "2026-05-15",
+            "snippet": "Due date: 2026-05-15",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "currency",
+            "printed": "USD",
+            "snippet": "$120.00",
+            "page": 1,
+            "status": "unavailable"
+          },
+          {
+            "field": "grand_total",
+            "printed": "120.00",
+            "snippet": "Grand total: $120.00",
+            "page": 1,
+            "status": "source_matched"
+          },
+          {
+            "field": "amount_due",
+            "printed": "120.00",
+            "snippet": "Amount due: $120.00",
+            "page": 1,
+            "status": "source_matched"
+          }
+        ]
+      },
+      "discrepancies": [
+        {
+          "field": "currency",
+          "expected": null,
+          "actual": "USD",
+          "normalized_match": false
+        }
+      ],
+      "checks": [
+        {
+          "code": "required",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "required",
+          "field": "line_items",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Required value is present.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.0.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "60.00",
+          "observed": "60.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "line_math",
+          "field": "line_items.1.line_amount",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "40.00",
+          "observed": "40.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "subtotal_math",
+          "field": "subtotal",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "100.00",
+          "observed": "100.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "grand_total_math",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Printed amount matches the calculation. Tolerance 0.01.",
+          "expected": "120.00",
+          "observed": "120.00",
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "date_format",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Valid calendar date.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "currency_code",
+          "field": "currency",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Recognized currency code.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "document_type",
+          "field": "document_type",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Standard supplier invoice.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "vendor_name",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_number",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "invoice_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "due_date",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        },
+        {
+          "code": "source",
+          "field": "currency",
+          "status": "NOT_CHECKED",
+          "severity": "INFO",
+          "message": "Matching embedded evidence is unavailable.",
+          "expected": null,
+          "observed": null,
+          "action": "Compare with the original document."
+        },
+        {
+          "code": "source",
+          "field": "grand_total",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Reported evidence occurs in embedded page text. Verify the field context.",
+          "expected": null,
+          "observed": null,
+          "action": "Continue reviewing."
+        }
+      ],
+      "duplicates": [],
+      "latency_seconds": 15.239,
+      "unexpected_issues": [],
+      "metrics": {
+        "exact": [
+          27,
+          28
+        ],
+        "normalized": [
+          27,
+          28
+        ],
+        "numeric": [
+          12,
+          12
+        ],
+        "line_completeness": [
+          2,
+          2
+        ],
+        "issue_detection": [
+          0,
+          1
+        ],
+        "duplicate_detection": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

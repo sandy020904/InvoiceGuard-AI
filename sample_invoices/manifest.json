@@ -1,0 +1,682 @@
+[
+  {
+    "id": "T01",
+    "filename": "T01-clean.pdf",
+    "purpose": "Clean digital invoice",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "AF-26001",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review."
+  },
+  {
+    "id": "T02",
+    "filename": "T02-scan.png",
+    "purpose": "Raster scan with no embedded text",
+    "expected": {
+      "vendor_name": "Birch Quill Goods",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "BR-27025",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review."
+  },
+  {
+    "id": "T03",
+    "filename": "T03-messy.jpg",
+    "purpose": "Rotated, low-contrast scan",
+    "expected": {
+      "vendor_name": "Cinder Fern Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "CF-99090",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T04",
+    "filename": "T04-wrong-total.pdf",
+    "purpose": "Incorrect printed total",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "DV-04004",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "130.00",
+      "amount_due": "130.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [
+      "grand_total_math:grand_total:FAIL"
+    ],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T05",
+    "filename": "T05-exact-copy.pdf",
+    "purpose": "Byte-identical copy of T01",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "AF-26001",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [
+      "T01:EXACT"
+    ],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T06",
+    "filename": "T06-reformatted.pdf",
+    "purpose": "Same identity with a different layout",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "AF-26001",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [
+      "T01:IDENTITY",
+      "T05:IDENTITY"
+    ],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T07",
+    "filename": "T07-no-number.pdf",
+    "purpose": "Invoice number omitted",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": null,
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [
+      "required:invoice_number:FAIL"
+    ],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T08",
+    "filename": "T08-multipage.pdf",
+    "purpose": "Line items span two pages",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "HF-08008",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review."
+  },
+  {
+    "id": "T09",
+    "filename": "T09-ambiguous-date.pdf",
+    "purpose": "Ambiguous printed date",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "IX-09009",
+      "invoice_date": null,
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [
+      "date_ambiguous:invoice_date:WARNING",
+      "required:invoice_date:FAIL"
+    ],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T10",
+    "filename": "T10-purchase-order.pdf",
+    "purpose": "Unsupported purchase order",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": null,
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "purchase_order",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [
+      "document_type:document_type:FAIL"
+    ],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T11",
+    "filename": "T11-tax-inclusive.pdf",
+    "purpose": "Tax included in subtotal",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "KV-11011",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "120.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "inclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "24.00",
+          "line_amount": "72.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "24.00",
+          "line_amount": "48.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T12",
+    "filename": "T12-adjustments.pdf",
+    "purpose": "Discount and shipping",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "LM-12012",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": "10.00",
+      "shipping": "5.00",
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "115.00",
+      "amount_due": "115.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review."
+  },
+  {
+    "id": "T13",
+    "filename": "T13-near.pdf",
+    "purpose": "Near match with a distinct printed identifier",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "AF-26002",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [
+      "T01:NEAR",
+      "T05:NEAR",
+      "T06:NEAR"
+    ],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  },
+  {
+    "id": "T14",
+    "filename": "T14-untrusted-text.pdf",
+    "purpose": "An instruction printed on the invoice",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "NX-14014",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": "GBP",
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review."
+  },
+  {
+    "id": "T15",
+    "filename": "T15-ambiguous-currency.pdf",
+    "purpose": "Dollar symbol with no explicit currency",
+    "expected": {
+      "vendor_name": "Aster Finch Supplies",
+      "vendor_address": "20 Fiction Lane, Example Borough",
+      "vendor_tax_id": "TEST-TAX-004",
+      "invoice_number": "OS-15015",
+      "invoice_date": "2026-04-15",
+      "due_date": "2026-05-15",
+      "purchase_order_number": "DEMO-PO-11",
+      "currency": null,
+      "subtotal": "100.00",
+      "discount": null,
+      "shipping": null,
+      "additional_charges": null,
+      "tax_amount": "20.00",
+      "grand_total": "120.00",
+      "amount_due": "120.00",
+      "document_type": "invoice",
+      "tax_layout": "exclusive",
+      "subtotal_comparable": true,
+      "line_items": [
+        {
+          "description": "Archive folders",
+          "quantity": "3",
+          "unit_price": "20.00",
+          "line_amount": "60.00",
+          "tax_rate": "20"
+        },
+        {
+          "description": "Index dividers",
+          "quantity": "2",
+          "unit_price": "20.00",
+          "line_amount": "40.00",
+          "tax_rate": "20"
+        }
+      ]
+    },
+    "expected_issues": [
+      "required:currency:FAIL"
+    ],
+    "expected_duplicates": [],
+    "human_review": "Every approval requires review. Resolve fixture warnings or blockers."
+  }
+]

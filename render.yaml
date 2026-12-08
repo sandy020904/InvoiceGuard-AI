@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: invoiceguard-ai
+    runtime: python
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: python -m pip install -r backend/requirements.txt && npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    startCommand: python -m uvicorn backend.app.main:create_app --factory --host 0.0.0.0 --port "$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.14"
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_ENV
+        value: production
+      - key: DEMO_USER
+        value: reviewer
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: nvidia/nemotron-3.5-super-vl:free
